@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 QR 코드 만들기 — Wi-Fi·URL·연락처 QR 생성기 (SVG·PNG 저장)</title>
+<meta name="description" content="와이파이 비밀번호를 알려주지 않고 접속시키는 Wi-Fi QR부터 URL·텍스트·연락처 QR까지 무료로 만드세요. 크기·여백·오류 복원·색상 조절, SVG·PNG 저장, 인쇄용 안내 카드까지. 서버 전송 없이 브라우저 안에서만 처리합니다.">
+<meta name="keywords" content="QR 코드 만들기, QR 코드 생성기, 와이파이 QR, wifi qr, 와이파이 비밀번호 QR, URL QR, 연락처 QR, vcard qr, QR SVG 저장, QR PNG 저장, 무료 QR">
+<meta name="author" content="디지털 꿀팁 연구소 (Digital Tips Lab)">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://k5w97d6dgb-dot.github.io/qr-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QR 메이커">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="무료 QR 코드 만들기 — Wi-Fi·URL·연락처 QR 생성기">
+<meta property="og:description" content="Wi-Fi 비밀번호를 입력하지 않고 접속하는 QR 코드를 브라우저에서 바로 만드세요. SVG·PNG 저장, 인쇄용 안내 카드. 서버 전송 없이 로컬 처리.">
+<meta property="og:url" content="https://k5w97d6dgb-dot.github.io/qr-maker/">
+<meta property="og:image" content="https://k5w97d6dgb-dot.github.io/qr-maker/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QR 메이커 — Wi-Fi·URL·연락처 무료 QR 코드 생성기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 QR 코드 만들기 — Wi-Fi·URL·연락처 QR 생성기">
+<meta name="twitter:description" content="Wi-Fi QR로 비밀번호 입력 없이 접속. URL·텍스트·연락처 QR과 SVG·PNG 저장까지 100% 브라우저 로컬 처리.">
+<meta name="twitter:image" content="https://k5w97d6dgb-dot.github.io/qr-maker/og-image.png">
+<meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%234f46e5'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='6' width='7' height='7'/%3E%3Crect x='19' y='6' width='7' height='7'/%3E%3Crect x='6' y='19' width='7' height='7'/%3E%3Crect x='16' y='16' width='3' height='3'/%3E%3Crect x='21' y='16' width='5' height='3'/%3E%3Crect x='16' y='21' width='3' height='5'/%3E%3Crect x='21' y='21' width='5' height='5'/%3E%3C/g%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "QR 메이커 — 무료 QR 코드 생성기",
+  "url": "https://k5w97d6dgb-dot.github.io/qr-maker/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "inLanguage": "ko",
+  "description": "Wi-Fi·URL·텍스트·연락처 QR 코드를 브라우저에서 바로 만드는 무료 도구. 크기·여백·오류 복원·색상을 조절하고 SVG·PNG로 저장하며, 입력한 내용은 서버로 전송되지 않습니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "Wi-Fi QR (WPA/WPA2·WEP·암호 없음, 숨김 네트워크)",
+    "URL·자유 텍스트·연락처(vCard·전화·메일·문자) QR",
+    "크기·여백(quiet zone)·오류 복원 수준(L/M/Q/H)·전경/배경색 조절",
+    "SVG 벡터 저장과 PNG 이미지 저장",
+    "Wi-Fi 안내 카드 인쇄",
+    "100% 브라우저 로컬 처리"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wi-Fi QR 코드는 어떻게 쓰나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Wi-Fi QR을 만들어 인쇄해 붙여 두면, 손님이 휴대폰 기본 카메라로 QR을 비추고 화면에 뜨는 연결 안내를 누르는 것만으로 와이파이에 접속합니다. 비밀번호를 말로 알려주거나 직접 입력할 필요가 없습니다. 아이폰과 안드로이드 모두 카메라 앱에서 바로 인식합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "Wi-Fi 비밀번호가 서버로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 페이지는 백엔드가 없는 정적 페이지이고, QR 생성은 브라우저 자바스크립트로만 이루어집니다. 외부 라이브러리·CDN·분석 도구·광고 스크립트를 넣지 않았으며, 입력한 Wi-Fi 비밀번호는 어디에도 저장하지 않습니다. 페이지를 연 뒤 인터넷을 끊어도 QR이 만들어집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "만든 QR 코드가 스캔되지 않아요.",
+      "acceptedAnswer": { "@type": "Answer", "text": "대비가 충분한지, 여백(quiet zone)이 4칸 이상인지, 인쇄 크기가 너무 작지 않은지 확인해 주세요. 전경색을 밝게 하고 배경을 어둡게 한 반전은 일부 앱에서 인식되지 않습니다. 오류 복원 수준을 높이면 일부가 가려지거나 인쇄가 흐려도 읽히지만, 데이터가 늘어 QR이 촘촘해질 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "URL에 https:// 를 꼭 붙여야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "스킴이 없는 주소는 스캔 앱에 따라 검색어로 처리되기도 합니다. 이 도구는 '주소 자동 보정'이 켜져 있으면 https:// 를 붙여 QR에 담습니다. http:// 로 시작해야 하는 주소는 직접 입력하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "오류 복원 수준은 무엇을 고르면 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "L은 7%, M은 15%, Q는 25%, H는 30%까지 훼손되어도 복원합니다. 화면으로만 볼 때는 약간 촘촘해도 인식이 잘 되지만, 인쇄해서 붙이거나 로고를 얹을 때는 M이나 Q를 권합니다. 수준이 높을수록 같은 내용이라도 QR이 커집니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "저장한 QR 이미지를 상업적으로 써도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 이 도구로 만든 QR 이미지는 사용 제한이나 워터마크가 없습니다. 다만 QR 코드 자체는 표준 규격이므로 별도 저작권 주장은 하지 않으며, QR에 담은 내용(상표·로고·링크)에 대한 권리는 해당 권리자에게 있습니다." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Wi-Fi QR 코드를 만드는 방법",
+  "inLanguage": "ko",
+  "totalTime": "PT2M",
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Wi-Fi 정보 입력", "text": "Wi-Fi 탭에서 네트워크 이름(SSID)과 암호화 방식, 비밀번호를 입력합니다. 숨김 네트워크라면 해당 항목을 체크합니다." },
+    { "@type": "HowToStep", "position": 2, "name": "디자인 조정", "text": "크기, 여백, 오류 복원 수준, 전경·배경색을 조절합니다. 입력하는 즉시 오른쪽 미리보기가 바뀝니다." },
+    { "@type": "HowToStep", "position": 3, "name": "저장·인쇄", "text": "SVG 또는 PNG로 저장하거나, Wi-Fi 안내 카드 인쇄로 네트워크 이름과 QR을 함께 출력합니다." }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#maker">QR 만들기로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="QR 메이커 홈">
+      <span class="brand-mark" aria-hidden="true">QR</span>
+      <span class="brand-text">QR 메이커</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="#maker">만들기</a>
+      <a href="#wifi-guide">Wi-Fi QR</a>
+      <a href="#howto">사용법</a>
+      <a href="#faq">FAQ</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="trust-badge" role="note">
+        <span class="dot" aria-hidden="true"></span>
+        서버 전송 없이 브라우저 안에서만 로컬 처리 (Wi-Fi 비밀번호가 외부로 전송되지 않음)
+      </span>
+      <h1>Wi-Fi QR부터 URL·연락처까지<br>무료 QR 코드 만들기</h1>
+      <p class="lead">와이파이 비밀번호를 불러 주지 않아도, QR을 한 번 비추면 바로 연결됩니다.<br class="pc-only">
+        회원가입 없이, 설치 없이, 입력한 내용이 서버로 나가지 않는 브라우저 안에서만 만들어집니다.</p>
+      <ul class="hero-points">
+        <li>Wi-Fi 전용 QR</li>
+        <li>SVG · PNG 저장</li>
+        <li>인쇄용 안내 카드</li>
+        <li>오류 복원 조절</li>
+        <li>회원가입 없음</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="maker" class="maker" aria-label="QR 코드 만들기">
+    <div class="wrap maker-grid">
+      <div class="maker-left">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>무엇을 담을까요?</h2>
+              <p>탭을 고르고 내용을 입력하면 오른쪽에 QR이 바로 만들어집니다.</p>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="QR 종류">
+            <button type="button" class="tab is-active" data-tab="wifi" role="tab" aria-selected="true" aria-controls="panelWifi" id="tabWifi">
+              <span class="tab-icon" aria-hidden="true">📶</span> Wi-Fi
+              <span class="tab-badge">대표</span>
+            </button>
+            <button type="button" class="tab" data-tab="url" role="tab" aria-selected="false" aria-controls="panelUrl" id="tabUrl" tabindex="-1">
+              <span class="tab-icon" aria-hidden="true">🔗</span> URL
+            </button>
+            <button type="button" class="tab" data-tab="text" role="tab" aria-selected="false" aria-controls="panelText" id="tabText" tabindex="-1">
+              <span class="tab-icon" aria-hidden="true">📝</span> 텍스트
+            </button>
+            <button type="button" class="tab" data-tab="contact" role="tab" aria-selected="false" aria-controls="panelContact" id="tabContact" tabindex="-1">
+              <span class="tab-icon" aria-hidden="true">👤</span> 연락처
+            </button>
+          </div>
+
+          <!-- Wi-Fi -->
+          <div class="tab-panel" id="panelWifi" role="tabpanel" aria-labelledby="tabWifi">
+            <div class="field">
+              <label class="field-label" for="wifiSsid">네트워크 이름 (SSID)</label>
+              <input id="wifiSsid" class="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) OurHome_5G">
+              <p class="field-hint">공유기 뒤쪽 스티커나 휴대폰 Wi-Fi 목록에 보이는 이름 그대로 적어 주세요.</p>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="wifiEncryption">암호화 방식</label>
+                <select id="wifiEncryption" class="select">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3 (대부분)</option>
+                  <option value="WEP">WEP (오래된 공유기)</option>
+                  <option value="nopass">암호 없음 (개방형)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="wifiPassword">비밀번호</label>
+                <div class="input-with-button">
+                  <input id="wifiPassword" class="input" type="password" autocomplete="off" spellcheck="false" placeholder="Wi-Fi 비밀번호">
+                  <button id="togglePassword" class="ghost-btn" type="button" aria-pressed="false">보기</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="wifiHidden" type="checkbox">
+              <span>숨김 네트워크입니다 (SSID를 숨긴 공유기)</span>
+            </label>
+
+            <p class="inline-note">
+              <strong>Wi-Fi QR은 이렇게 동작해요.</strong> QR에는 네트워크 이름과 비밀번호가 담기지만, 휴대폰 카메라가 인식해서 연결을 제안할 때까지 누구에게도 전송되지 않습니다.
+              이 페이지는 비밀번호를 저장하지도, 어디로 보내지도 않습니다.
+            </p>
+          </div>
+
+          <!-- URL -->
+          <div class="tab-panel" id="panelUrl" role="tabpanel" aria-labelledby="tabUrl" hidden>
+            <div class="field">
+              <label class="field-label" for="urlInput">주소</label>
+              <input id="urlInput" class="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예) example.com/page 또는 https://example.com/page">
+              <p class="field-hint" id="urlNormalized">QR에 담길 주소: -</p>
+            </div>
+            <label class="checkbox-row">
+              <input id="autoHttps" type="checkbox" checked>
+              <span>스킴이 없으면 https:// 를 자동으로 붙이기</span>
+            </label>
+            <p class="inline-note">인쇄물·명함·포스터에 넣을 주소라면 짧을수록 QR이 단순해져 인식이 잘 됩니다.</p>
+          </div>
+
+          <!-- 텍스트 -->
+          <div class="tab-panel" id="panelText" role="tabpanel" aria-labelledby="tabText" hidden>
+            <div class="field">
+              <label class="field-label" for="textInput">담을 글</label>
+              <textarea id="textInput" class="textarea" rows="6" spellcheck="false" placeholder="예) 주차 연락처: 010-0000-0000&#10;한글, 이모지, 줄바꿈도 그대로 담깁니다."></textarea>
+              <p class="field-hint">UTF-8 바이트 모드로 담습니다. 한글 1자 = 3바이트, 이모지 1자 = 4바이트.</p>
+            </div>
+          </div>
+
+          <!-- 연락처 -->
+          <div class="tab-panel" id="panelContact" role="tabpanel" aria-labelledby="tabContact" hidden>
+            <div class="field">
+              <label class="field-label" for="contactType">형식</label>
+              <select id="contactType" class="select">
+                <option value="vcard" selected>연락처 카드 (vCard — 저장하면 연락처에 추가)</option>
+                <option value="tel">전화 걸기 (tel:)</option>
+                <option value="mailto">메일 보내기 (mailto:)</option>
+                <option value="sms">문자 보내기 (SMSTO:)</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field" id="contactNameWrap">
+                <label class="field-label" for="contactName">이름</label>
+                <input id="contactName" class="input" type="text" autocomplete="off" placeholder="예) 홍길동">
+              </div>
+              <div class="field" id="contactOrgWrap">
+                <label class="field-label" for="contactOrg">회사·소속 (선택)</label>
+                <input id="contactOrg" class="input" type="text" autocomplete="off" placeholder="예) 디지털 꿀팁 연구소">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field" id="contactPhoneWrap">
+                <label class="field-label" for="contactPhone">전화번호</label>
+                <input id="contactPhone" class="input" type="tel" autocomplete="off" placeholder="010-1234-5678">
+              </div>
+              <div class="field" id="contactEmailWrap">
+                <label class="field-label" for="contactEmail">이메일</label>
+                <input id="contactEmail" class="input" type="email" autocomplete="off" placeholder="hello@example.com">
+              </div>
+            </div>
+
+            <div class="field" id="contactMessageWrap" hidden>
+              <label class="field-label" for="contactMessage" id="contactMessageLabel">문자 내용 (선택)</label>
+              <input id="contactMessage" class="input" type="text" autocomplete="off" placeholder="미리 채워 둘 내용">
+            </div>
+            <p class="inline-note">연락처 카드는 휴대폰 기본 카메라로 비추면 '연락처에 추가' 버튼이 뜹니다. 앱·기기에 따라 표시 방식이 조금 다를 수 있어요.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>모양과 저장</h2>
+              <p>인쇄할 때는 여백 4칸, 오류 복원 M 이상을 권합니다.</p>
+            </div>
+            <button id="resetColors" class="link-btn" type="button">색상 기본값</button>
+          </div>
+
+          <div class="option-grid">
+            <div class="field">
+              <label class="field-label" for="sizeInput">이미지 크기 <output id="sizeOutput" for="sizeInput">512px</output></label>
+              <input id="sizeInput" class="range" type="range" min="128" max="1400" step="32" value="512">
+            </div>
+            <div class="field">
+              <label class="field-label" for="marginInput">여백(quiet zone) <output id="marginOutput" for="marginInput">4칸</output></label>
+              <input id="marginInput" class="range" type="range" min="0" max="8" step="1" value="4">
+            </div>
+            <div class="field">
+              <label class="field-label" for="ecSelect">오류 복원 수준</label>
+              <select id="ecSelect" class="select">
+                <option value="L">L — 7% 복원</option>
+                <option value="M" selected>M — 15% 복원 (권장)</option>
+                <option value="Q">Q — 25% 복원</option>
+                <option value="H">H — 30% 복원</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label">색상</label>
+              <div class="color-row">
+                <label class="color-label" for="fgColor">전경 <input id="fgColor" type="color" value="#000000"></label>
+                <label class="color-label" for="bgColor">배경 <input id="bgColor" type="color" value="#ffffff"></label>
+              </div>
+              <p class="contrast-note ok" id="contrastNote">대비 확인 중…</p>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="downloadSvg" class="btn primary" type="button" disabled>SVG 저장 (벡터)</button>
+            <button id="downloadPng" class="btn" type="button" disabled>PNG 저장</button>
+            <button id="printCard" class="btn ghost" type="button" disabled>안내 카드 인쇄</button>
+          </div>
+          <p class="print-hint">인쇄는 브라우저 인쇄 창에서 'PDF로 저장'을 고르면 파일로도 남길 수 있어요.</p>
+        </div>
+      </div>
+
+      <aside class="maker-right" aria-label="QR 미리보기">
+        <div class="preview-card">
+          <h2 class="preview-title">미리보기</h2>
+          <div class="qr-stage">
+            <canvas id="qrCanvas" aria-label="생성된 QR 코드" hidden></canvas>
+            <div class="qr-empty" id="qrEmpty">
+              <span class="qr-empty-icon" aria-hidden="true">▦</span>
+              <p>내용을 입력하면<br>여기에 QR 코드가 나타납니다.</p>
+            </div>
+          </div>
+
+          <p class="warning-box" id="warningBox" role="status" aria-live="polite" hidden></p>
+
+          <dl class="meta-list">
+            <div><dt>버전</dt><dd id="metaVersion">-</dd></div>
+            <div><dt>모듈</dt><dd id="metaModules">-</dd></div>
+            <div><dt>오류 복원</dt><dd id="metaEc">-</dd></div>
+            <div><dt>담은 바이트</dt><dd id="metaBytes">-</dd></div>
+          </dl>
+
+          <details class="payload">
+            <summary>QR에 담기는 실제 문자열</summary>
+            <p class="payload-text" id="payloadText">아직 입력한 내용이 없습니다.</p>
+            <button id="togglePayload" class="link-btn" type="button" aria-pressed="false">내용 보기</button>
+            <p class="payload-note">Wi-Fi 비밀번호는 기본으로 가려서 보여 줍니다.</p>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="wifi-guide" class="guide">
+    <div class="wrap">
+      <h2>Wi-Fi QR, 왜 쓰나요?</h2>
+      <p class="section-lead">카페·매장·사무실·집들이처럼 손님이 와이파이를 써야 하는 순간에 가장 편한 방법입니다.</p>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <h3>비밀번호를 알려주지 않아도 됩니다</h3>
+          <p>QR을 비추면 휴대폰이 "이 네트워크에 연결할까요?"를 물어보고, 누르면 끝입니다. 복잡한 특수문자를 불러 줄 필요도, 종이에 적어 붙일 필요도 없습니다.</p>
+        </div>
+        <div class="guide-card">
+          <h3>아이폰·안드로이드 모두 기본 카메라로</h3>
+          <p>별도 앱을 설치하지 않아도 카메라 앱이 Wi-Fi QR을 읽습니다. 안내 카드로 인쇄해 벽에 붙이면 손님이 알아서 접속합니다.</p>
+        </div>
+        <div class="guide-card">
+          <h3>비밀번호를 바꾸면 QR도 다시</h3>
+          <p>공유기 비밀번호를 바꾸면 예전 QR은 연결되지 않습니다. QR에는 그 시점의 비밀번호가 담겨 있으니, 바꾼 뒤 새로 만들어 주세요.</p>
+        </div>
+        <div class="guide-card">
+          <h3>QR을 아무에게나 보여 주지 마세요</h3>
+          <p>Wi-Fi QR에는 비밀번호가 그대로 들어 있습니다. 사진을 공개 게시판에 올리면 비밀번호가 공개되는 것과 같습니다. 매장용이라면 '손님용 네트워크'를 따로 만드는 것이 안전합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="howto">
+    <div class="wrap">
+      <h2>사용법</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>종류 고르고 입력</h3>
+          <p>Wi-Fi·URL·텍스트·연락처 중 하나를 고르고 내용을 입력합니다. 입력과 동시에 QR이 만들어집니다.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>모양 조정</h3>
+          <p>크기, 여백, 오류 복원 수준, 색을 조절합니다. 대비가 낮으면 미리보기에서 바로 경고해 줍니다.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>저장·인쇄</h3>
+          <p>SVG(인쇄·확대에 유리)나 PNG(바로 붙이기 좋음)로 저장하고, Wi-Fi 안내 카드로 인쇄할 수 있습니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>Wi-Fi QR 코드는 어떻게 쓰나요?</summary>
+        <p>Wi-Fi QR을 만들어 인쇄해 붙여 두면, 손님이 휴대폰 기본 카메라로 QR을 비추고 화면에 뜨는 연결 안내를 누르는 것만으로 와이파이에 접속합니다. 비밀번호를 말로 알려주거나 직접 입력할 필요가 없습니다. 아이폰과 안드로이드 모두 카메라 앱에서 바로 인식합니다.</p>
+      </details>
+      <details>
+        <summary>Wi-Fi 비밀번호가 서버로 전송되나요?</summary>
+        <p>아니요. 이 페이지는 백엔드가 없는 GitHub Pages 정적 페이지이고, QR 생성은 브라우저 자바스크립트로만 이루어집니다. 외부 라이브러리·CDN·분석 도구·광고 스크립트를 넣지 않았습니다. 입력한 Wi-Fi 비밀번호는 어디에도 저장하지 않으며, 페이지를 연 뒤에는 인터넷 연결을 끊어도 QR이 만들어집니다.</p>
+      </details>
+      <details>
+        <summary>만든 QR 코드가 스캔되지 않아요.</summary>
+        <p>대비가 충분한지, 여백(quiet zone)이 4칸 이상인지, 인쇄 크기가 너무 작지 않은지 확인해 주세요. 전경을 밝게, 배경을 어둡게 한 반전 색상은 일부 앱에서 인식되지 않습니다. 오류 복원 수준을 높이면 일부가 가려지거나 인쇄가 흐려도 읽히지만, 데이터가 늘어 QR이 촘촘해질 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>URL에 https:// 를 꼭 붙여야 하나요?</summary>
+        <p>스킴이 없는 주소는 스캔 앱에 따라 검색어로 처리되기도 합니다. 이 도구는 '주소 자동 보정'이 켜져 있으면 https:// 를 붙여 QR에 담습니다. http:// 로 시작해야 하는 주소라면 직접 입력하세요.</p>
+      </details>
+      <details>
+        <summary>오류 복원 수준은 무엇을 고르면 되나요?</summary>
+        <p>L은 7%, M은 15%, Q는 25%, H는 30%까지 훼손되어도 복원합니다. 화면으로만 볼 때는 약간 촘촘해도 인식이 잘 되지만, 인쇄해서 붙이거나 로고를 얹을 때는 M이나 Q를 권합니다. 수준이 높을수록 같은 내용이라도 QR이 커집니다.</p>
+      </details>
+      <details>
+        <summary>한글이나 이모지도 담을 수 있나요?</summary>
+        <p>네. UTF-8 바이트 모드로 담기 때문에 한글, 일본어, 이모지 모두 그대로 들어갑니다. 다만 글자당 바이트가 커서(한글 3바이트, 이모지 4바이트) 같은 글자 수라도 QR이 더 촘촘해집니다.</p>
+      </details>
+      <details>
+        <summary>몇 글자까지 담을 수 있나요?</summary>
+        <p>오류 복원 수준과 내용에 따라 다릅니다. 바이트 모드 기준 L은 약 2,950바이트, M은 약 2,330바이트, Q는 약 1,660바이트, H는 약 1,270바이트까지 담을 수 있습니다(버전 40). 이를 넘으면 미리보기에서 안내합니다.</p>
+      </details>
+      <details>
+        <summary>저장한 QR 이미지를 상업적으로 써도 되나요?</summary>
+        <p>네. 이 도구로 만든 QR 이미지는 사용 제한이나 워터마크가 없습니다. QR 코드 자체는 표준 규격이므로 별도 저작권 주장은 하지 않으며, QR에 담은 내용(상표·로고·링크)에 대한 권리는 해당 권리자에게 있습니다.</p>
+      </details>
+      <details>
+        <summary>모바일에서도 쓸 수 있나요?</summary>
+        <p>네. 화면 크기에 맞춰 배치가 바뀌는 반응형 페이지이며, 라이트·다크 테마를 지원합니다. 휴대폰에서 만든 QR은 화면으로 바로 보여 주거나 PNG로 저장해 전송할 수 있습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="trust-badge small"><span class="dot" aria-hidden="true"></span>서버 전송 없이 브라우저 안에서만 로컬 처리 · Wi-Fi 비밀번호 외부 전송 없음</span>
+    <p class="footer-links">
+      <a href="#maker">만들기</a> · <a href="#wifi-guide">Wi-Fi QR</a> · <a href="#howto">사용법</a> · <a href="#faq">FAQ</a>
+    </p>
+    <p class="footer-tools">
+      다른 무료 도구: <a href="https://k5w97d6dgb-dot.github.io/pdf-tools/">PDF 도구</a> ·
+      <a href="https://k5w97d6dgb-dot.github.io/image-tools/">이미지 도구</a> ·
+      <a href="https://k5w97d6dgb-dot.github.io/text-counter/">글자수 계산기</a>
+    </p>
+    <p class="footer-note">© <span id="year">2026</span> 디지털 꿀팁 연구소 (Digital Tips Lab) · 서버 없이 브라우저에서 직접 처리합니다</p>
+  </div>
+</footer>
+
+<!-- 인쇄용 안내 카드 (화면에서는 숨김) -->
+<section class="print-sheet" id="printSheet" aria-hidden="true">
+  <div class="print-card">
+    <h2 id="printTitle">Wi-Fi 접속 안내</h2>
+    <div class="print-qr" id="printQr"></div>
+    <p class="print-network"><span>네트워크</span> <strong id="printSsid">-</strong></p>
+    <p class="print-network" id="printPasswordRow"><span>비밀번호</span> <strong id="printPassword">-</strong></p>
+    <p class="print-hint" id="printHint">휴대폰 카메라로 QR을 비추면 Wi-Fi에 자동으로 연결됩니다.</p>
+    <p class="print-brand">디지털 꿀팁 연구소 (Digital Tips Lab)</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
