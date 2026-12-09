@@ -562,7 +562,10 @@ function wifiPayload(data) {
 function normalizeUrl(raw) {
   const value = String(raw == null ? '' : raw).trim();
   if (!value) return '';
-  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) return value;
+  /* 스킴은 '://'가 붙은 형태이거나, QR에 그대로 담기는 알려진 스킴만 인정한다.
+     'example.com:8080'·'192.168.0.1:8080'처럼 호스트:포트를 스킴으로 오인하지 않도록. */
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(value)) return value;
+  if (/^(https?|ftp|mailto|tel|sms|geo|bitcoin|magnet):/i.test(value)) return value;
   if (value.indexOf('//') === 0) return 'https:' + value;
   return 'https://' + value;
 }
